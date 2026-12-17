@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ACCESS DENIED</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="page center">
+    <section class="panel box danger shake" role="alert">
+      <h1 class="title" id="title">ACCESS DENIED</h1>
+      <p class="code" id="code"></p>
+      <p id="msg"></p>
+      <p class="code" id="detail"></p>
+      <button class="btn full" id="back">กลับหน้าล็อกอิน</button>
+      <div class="bar"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+    "use strict";
+    const ERRORS = {
+      BAD_LOGIN:       ["ACCESS DENIED", "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง"],
+      NO_ACCOUNT:      ["NO ACCOUNT", "ยังไม่ได้ตั้งค่า User (V4) หรือ Password (V5) ใน Blynk"],
+      BAD_TOKEN:       ["TOKEN ERROR", "Blynk token ไม่ถูกต้อง ตรวจสอบใน config.js"],
+      API_ERROR:       ["API ERROR", "Blynk ตอบกลับผิดพลาด ตรวจสอบว่ามี Datastream V0-V5 ครบ"],
+      NETWORK:         ["NETWORK ERROR", "เชื่อมต่อ Blynk ไม่ได้ ตรวจสอบอินเทอร์เน็ต"],
+      TIMEOUT:         ["TIMEOUT", "Blynk ตอบช้าเกินไป ลองใหม่อีกครั้ง"],
+      NO_CONFIG:       ["CONFIG ERROR", "ไม่พบไฟล์ config.js"],
+      COOKIE_BLOCKED:  ["COOKIE ERROR", "บันทึกคุกกี้ไม่ได้ ให้เปิดผ่าน Live Server (ไม่ใช่ดับเบิลคลิกไฟล์) และอนุญาตคุกกี้"],
+      NO_SESSION:      ["NO SESSION", "กรุณาเข้าสู่ระบบก่อน"],
+      SESSION_EXPIRED: ["SESSION EXPIRED", "เซสชันหมดอายุ กรุณาเข้าสู่ระบบใหม่"],
+      COOKIE_EXPIRED:  ["COOKIE EXPIRED", "คุกกี้หมดอายุหรือถูกลบ กรุณาเข้าสู่ระบบใหม่"],
+      SESSION_INVALID: ["SESSION INVALID", "เซสชันไม่ถูกต้อง กรุณาเข้าสู่ระบบใหม่"],
+      UNKNOWN:         ["SYSTEM ERROR", "เกิดข้อผิดพลาดที่ไม่ทราบสาเหตุ"],
+    };
+    const params = new URLSearchParams(location.search);
+    const q = params.get("code");
+    document.getElementById("detail").textContent = params.get("detail") || "";
+    const code = Object.hasOwn(ERRORS, q) ? q : "UNKNOWN";
+    document.getElementById("title").textContent = ERRORS[code][0];
+    document.getElementById("code").textContent = "ERR::" + code;
+    document.getElementById("msg").textContent = ERRORS[code][1];
+
+    let left = false;
+    const back = () => { if (!left) { left = true; App.go("index.html"); } };
+    document.getElementById("back").addEventListener("click", back);
+    setTimeout(back, 30000);
+  </script>
+</body>
+</html>
